@@ -1,3 +1,4 @@
+/* js/campaign.js — карта кампании, интро, запуск боёв */
 const CAMPLV=[null,
  {x:118,y:352,k:2,coin:100,xp:50},
  {x:292,y:238,k:5,coin:125,xp:75},
