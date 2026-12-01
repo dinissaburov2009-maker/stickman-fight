@@ -10,6 +10,7 @@ try{const o=JSON.parse(localStorage.getItem('rba')||'{}');if(o.q>=0&&o.q<3)Q=o.q
 setQualityClass(Q);
 const _qc=new Map(),$=s=>{if(s.charCodeAt(0)!==35||s.indexOf(' ')>0)return document.querySelector(s);let e=_qc.get(s);if(!e||!e.isConnected){e=document.querySelector(s);if(e)_qc.set(s,e)}return e},cv=$('#c');let ctx=cv.getContext('2d',{alpha:false});
 let W,H,SC,OX,OY;
+const trC=s=>typeof trText==='function'?trText(s):s;   // перевод надписей на canvas (trText из i18n.js)
 function rs(){const r=Math.min(devicePixelRatio||1,QD[Q].res);W=cv.width=innerWidth*r;H=cv.height=innerHeight*r;SC=Math.min(W/AW,H/AH);OX=(W-AW*SC)/2;OY=(H-AH*SC)/2;STAT=null}
 let rsT=0;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(rs,120)});rs();
 let P,E,parts=[],T=0,run=false,over=false,shake=0,K={},btn={},jx=0,last=0;
@@ -106,7 +107,6 @@ function swingPose(S,r){
  return r}
 const JR=[2.45,2.65,2.0,2.3,.22,-.5,.22,.12,-.08],JA=[1.25,1.65,.85,1.35,1.05,.15,1.25,.85,.08],JF=[.7,.95,.35,.85,.5,-.5,.28,.18,.06];
 function jumpPose(S){const u=Math.max(-1,Math.min(1,-S.vy/640)),a=u>=0?JR:JF,w=ease(Math.abs(u)),r=[];for(let i=0;i<9;i++)r[i]=JA[i]+(a[i]-JA[i])*w;return r}
-function gst(w){const g=QD[Q].glow;if(!g)return;const a=ctx.globalAlpha;ctx.globalAlpha=a*.3;ctx.lineWidth=w+g*.9;ctx.stroke();ctx.globalAlpha=a*.2;ctx.lineWidth=w+g*1.8;ctx.stroke();ctx.globalAlpha=a;ctx.lineWidth=w}
 const BIMG=new Image();{const bi=document.getElementById('bladeImg');if(bi)BIMG.src=bi.src}
 const BLX=319.6,BLY=98.6,BLTX=3,BLTY=65,BLEN=Math.hypot(BLX-BLTX,BLY-BLTY),BLROT=Math.atan2(BLY-BLTY,BLX-BLTX);
 function bladeShape(){

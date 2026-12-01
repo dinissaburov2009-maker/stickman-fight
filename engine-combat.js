@@ -171,14 +171,14 @@ function hurt(b,dmg,dir,kt,col,vis){
  if(b.shld>0&&kt!=='ult'){dmg*=.4;v*=.4;if(kt!=='soft')kt='soft'}
  if(b.blk&&kt!=='ult'&&kt!=='soft'){
   const front=dir?b.face!==dir:false;
-  if(!front){b.blk=0;txt.push({x:b.x,y:b.y-125,l:.7,m:.7,s:'BACK!'})}
+  if(!front){b.blk=0;txt.push({x:b.x,y:b.y-125,l:.7,m:.7,s:trC('BACK!')})}
   else if((b.btk||0)<=.18){
-   txt.push({x:b.x,y:b.y-125,l:.8,m:.8,s:'PARRY!'});spark(b.x,b.y-55,14,'#ffd23a');
+   txt.push({x:b.x,y:b.y-125,l:.8,m:.8,s:trC('PARRY!')});spark(b.x,b.y-55,14,'#ffd23a');
    const a=b===F1?F2:F1;if(a&&!over&&Math.abs(b.x-a.x)<210){a.stun=Math.max(a.stun,.55);a.atk=0;a.combo=0}
    b.flash=.06;fin();return}
   else{
    const gc=Math.min(45,Math.max(18,dmg*.55));b.grd=Math.max(0,(b.grd==null?100:b.grd)-gc);
-   if(b.grd<=0){b.blk=0;b.gbrk=2.5;b.stun=Math.max(b.stun,.85);b.atk=0;dmg*=.6;v*=.6;txt.push({x:b.x,y:b.y-135,l:1.1,m:1.1,s:'GUARD BREAK!'});spark(b.x,b.y-55,20,'#ff4a3a');shake=Math.max(shake,12)}
+   if(b.grd<=0){b.blk=0;b.gbrk=2.5;b.stun=Math.max(b.stun,.85);b.atk=0;dmg*=.6;v*=.6;txt.push({x:b.x,y:b.y-135,l:1.1,m:1.1,s:trC('GUARD BREAK!')});spark(b.x,b.y-55,20,'#ff4a3a');shake=Math.max(shake,12)}
    else{dmg*=.2;v*=.2;blocked=true}}}
  let cp=null;
  if(!blocked&&kt!=='soft'&&kt!=='ult'){b.combo=0;cp=comboPre(b,kt);dmg*=cp.s;v*=cp.s}
@@ -192,7 +192,7 @@ function hurt(b,dmg,dir,kt,col,vis){
  if(!blocked)knock(b,dir,v,kt);else b.kv=dir*40;
  if(!blocked&&dealt>0){bloodHit(b,dir,dealt,kt,kill);if(kt==='ult')ultHitFx(b,dealt);comboHit(b,a0,dir,kt,kill,cp)}
  if(!soft&&!blocked)fx.push({x:b.x,y:b.y-60,r:12,l:.25,m:.25});
- if(crit){slowmo(.95,.2,b);spark(b.x,b.y-60,30,'#ffd23a');txt.push({x:b.x,y:b.y-135,l:1.2,m:1.2,s:'CRITICAL!'})}else if(kill)slowmo(1.2,.25,b);
+ if(crit){slowmo(.95,.2,b);spark(b.x,b.y-60,30,'#ffd23a');txt.push({x:b.x,y:b.y-135,l:1.2,m:1.2,s:trC('CRITICAL!')})}else if(kill)slowmo(1.2,.25,b);
  if(kill){killFx(b,dir);over=true;try{rewardMatch?.(b===F2)}catch(_){}$('#endT').textContent=SB?CHS[(b===F1?F2:F1).k].short+' WINS':(b===F2?'VICTORY':'DEFEATED');setTimeout(()=>{if(over)$('#end').style.display='flex'},1300)}fin()}
 function phys(S,dt){
  if(FH(S.k,'phys',S,dt))return;

@@ -15,16 +15,10 @@
 .sh-bal{display:flex;align-items:center;gap:8px;padding:5px 16px 5px 10px;border-radius:999px;border:1.5px solid rgba(255,210,58,.65);background:linear-gradient(135deg,rgba(255,210,58,.18),rgba(255,120,20,.08));font:900 clamp(15px,3.4vh,21px) Orbitron,Rajdhani,system-ui;color:#ffe27a;box-shadow:0 0 16px rgba(255,190,40,.25)}
 .sh-bal svg{width:1.3em;height:1.3em;color:#ffd23a;filter:drop-shadow(0 0 5px #ffb02a)}
 .sh-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,18px)}
-.sh-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px;padding:clamp(6px,1.2vh,10px) clamp(8px,1.4vw,14px) clamp(8px,1.6vh,12px);border-radius:18px;border:2px solid var(--c);background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(10,5,16,.9) 62%);box-shadow:0 0 22px var(--g),inset 0 0 26px rgba(0,0,0,.55)}
-.sh-card::before{content:'';position:absolute;top:0;bottom:0;width:30%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);animation:shine 4.2s ease-in-out infinite;pointer-events:none}
-.sh-card.pop{animation:shpop .6s}@keyframes shpop{30%{transform:scale(1.04);box-shadow:0 0 50px var(--c)}}
+
+@keyframes shpop{30%{transform:scale(1.04);box-shadow:0 0 50px var(--c)}}
 .sh-cv{position:relative;inset:auto;width:100%;height:clamp(110px,33vh,230px);display:block}
-.sh-nm{font:900 clamp(11px,2.7vh,16px) 'Cinzel Decorative',Georgia,serif;letter-spacing:.08em;text-align:center;text-shadow:0 0 12px var(--c)}
-.sh-sub{font:700 clamp(8px,1.6vh,11px) Rajdhani,system-ui;letter-spacing:.2em;opacity:.7;text-align:center}
-.sh-st{width:100%;display:grid;gap:clamp(2px,.6vh,4px);margin-top:3px}
-.sh-st>div{display:grid;grid-template-columns:minmax(58px,26%) 1fr 22px;align-items:center;gap:6px;font:800 clamp(8px,1.6vh,10px) Rajdhani,system-ui;letter-spacing:.14em}
-.sh-st span{opacity:.75;white-space:nowrap}.sh-st em{font-style:normal;text-align:right;color:var(--c)}
-.sh-st .mt{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.sh-st .mt i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--c),#fff);box-shadow:0 0 8px var(--c)}
+
 .sh-buy{width:100%;margin-top:4px;padding:clamp(6px,1.5vh,10px);border:0;border-radius:12px;font:900 clamp(13px,2.8vh,17px) Orbitron,Rajdhani,system-ui;letter-spacing:.06em;color:#2a1800;background:linear-gradient(135deg,#ffe27a,#f5a60e);box-shadow:0 0 16px rgba(255,190,40,.5),inset 0 1px 0 rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .sh-buy:active{transform:scale(.96)}.sh-buy svg{width:1.25em;height:1.25em}
 .sh-buy.no{filter:grayscale(.75) brightness(.75)}
@@ -100,7 +94,7 @@ body.cutc #joy,body.cutc .b,body.cutc #bPause,body.cutc #fsb{visibility:hidden!i
 .b i{display:none!important}
 #bA1 .ic,#bA2 .ic,#bA3 .ic{width:56%;height:56%}
 #mode::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(255,42,16,.28),transparent 60%),repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.025) 60px 62px);pointer-events:none}
-@keyframes mcin{from{transform:translateY(60px);opacity:0}}
+
 /* --- shop list --- */
 #shCards{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(8px,1.6vw,16px);align-items:stretch}
 .shl{display:flex;flex-direction:column;gap:clamp(6px,1.4vh,10px)}
@@ -141,7 +135,7 @@ body.cutc #joy,body.cutc .b,body.cutc #bPause,body.cutc #fsb{visibility:hidden!i
 #menu h1{animation:mslide .55s backwards,tglow 4s ease-in-out .6s infinite}
 @keyframes tglow{50%{filter:drop-shadow(0 0 30px rgba(255,90,40,.95))}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes cpulse{50%{opacity:.5;transform:scale(1.12)}}
+
 /* --- language row --- */
 #langSeg{flex-wrap:wrap;justify-content:flex-end}
 #langSeg button{padding:9px 10px;font-size:12px;letter-spacing:.04em}
@@ -169,7 +163,7 @@ body.q0 .updb,body.q1 .updb{backdrop-filter:none}
 #updOv{z-index:70}
 .upd-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 42px;border-radius:18px;border:2px solid var(--red);background:linear-gradient(160deg,rgba(255,42,16,.2),rgba(10,5,16,.94));box-shadow:0 0 36px rgba(255,42,16,.45),inset 0 0 24px rgba(0,0,0,.6);text-align:center}
 .upd-ver{font:900 clamp(20px,5vh,30px) 'Cinzel Decorative',Georgia,serif;letter-spacing:.08em;color:#ffe6dc;text-shadow:0 0 14px rgba(255,176,42,.6)}
-#menu .mhero .fb{transform-box:fill-box;transform-origin:center;animation:fbp 1.3s ease-in-out infinite}
+
 #menu .mhero .fl{transform-box:fill-box;transform-origin:center;animation:flp .9s ease-in-out infinite}
 #menu .mhero .mo{transform-box:fill-box;transform-origin:center;animation:mop 5s ease-in-out infinite}
 @keyframes fbp{50%{transform:scale(1.07);opacity:.88}}

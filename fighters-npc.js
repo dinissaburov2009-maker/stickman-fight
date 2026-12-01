@@ -118,7 +118,7 @@ function cbTick(dt){
   const h=!over&&Math.abs(p.x-O.x)<p.r+18&&Math.abs(p.y-(O.y-55))<p.r+56;
   if(h){
    hurt(O,p.dm,p.d,(p.t==='void'||p.t==='slash')?'skid':'stag',col,8);
-   if(p.t==='ice'&&p.o.k===5){O.slow=Math.max(O.slow,1.6);if(O.slow<=1.65)txt.push({x:O.x,y:O.y-135,l:.9,m:.9,s:'SLOWED'})}
+   if(p.t==='ice'&&p.o.k===5){O.slow=Math.max(O.slow,1.6);if(O.slow<=1.65)txt.push({x:O.x,y:O.y-135,l:.9,m:.9,s:trC('SLOWED')})}
    if(p.t==='acid'&&(p.o.k===6||p.o.k===21)){O.pois=2.4;O.poist=.5}
    fx.push({x:p.x,y:p.y,r:p.r+6,l:.3,m:.3})}
   if(h||p.l<=0||p.x<-40||p.x>AW+40)cbP.splice(i,1)}

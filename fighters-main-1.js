@@ -1,5 +1,5 @@
 /* js/fighters-main-1.js — бойцы 0/1/2: общие хелперы, механики (шипы, пауки, молнии, ульты) */
-let hkb=[],hkg=[],hkn=[],VS=[],unums=[],VPA=null,sps=[],dlSpks=[],coBolts=[];
+let hkb=[],hkg=[],VS=[],unums=[],VPA=null,sps=[],dlSpks=[],coBolts=[];
 const RED='#ff4a3a';
 const HKAB={0:[['blade','BLADE'],['fire','FIREBALL'],['spk','SPIKES'],['dl4','GROUND SPIKES'],['ult','ULTIMATE']],1:[['fire','FIREBALL'],['breath','BREATH'],['laser','LASER'],['ult','ULTIMATE'],['ab4','LIGHTNING']],2:[['punch','PUNCH']],3:[['dis','ABILITY DISABLE'],['wpn','RANDOM WEAPON'],['elec','ELECTROKINESIS'],['ult','ULTIMATE'],['ab4','PANEL']],4:[['pig','PIG'],['ult','ULTIMATE']],5:[['ab1','ICE SHARD'],['ab2','FROST NOVA'],['punch','PUNCH']],6:[['ab1','ACID ORB'],['ab2','TOXIC GEYSER'],['punch','PUNCH']],7:[['ab1','VOLT BOLT'],['ab2','THUNDER'],['ab3','STATIC DASH']],8:[['ab1','VOID WAVE'],['ab2','SHADOW BLINK'],['ab3','VOID BARRAGE']],24:[['ab1','SHADOW DASH']],25:[['ab1','FLOOR SLAM'],['ab2','HOLO SHIELD'],['ult','ULTIMATE']],26:[['ab1','HEAL'],['ab2','TELEKINESIS'],['ab3','TELEPORT SMASH'],['ab4','EYE LASERS'],['ult','ULTIMATE']]};
 for(const i of[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,27,28,29,30,31])HKAB[i]=[['ab1','ABILITY 1'],['ab2','ABILITY 2'],['ult','ULTIMATE']];
@@ -7,7 +7,6 @@ function dlSfx(n,a){window.SFX?.[n]?.(a)}
 function hkBin(x,y,n,c){n=Math.ceil(n*Math.max(.4,QD[Q].pm));for(let i=0;i<n&&hkb.length<(ULT.on?90:150);i++){const l=.55+Math.random()*.5;hkb.push({x:x+rnd(-8,8),y:y+rnd(-8,8),vx:rnd(-25,25),vy:-rnd(40,130),l,m:l,ch:Math.random()<.5?'0':'1',c})}}
 function hkFlash(x,y,r,col){hkg.push({x,y,r:r||46,l:.35,m:.35,c:col?1:0})}
 function hkTele(x,y){hkBin(x,y-50,26);hkg.push({x,y:y-50,r:64,l:.45,m:.45,c:1});spark(x,y-50,10,'#19c8ff')}
-function hkNum(x,y,s){hkn.push({x,y,l:1.1,m:1.1,s})}
 function rbin(x,y,r){if(hkb.length>=(ULT.on?90:150))return;const l=.5+Math.random()*.5;hkb.push({x:x+rnd(-r,r),y:y+rnd(-r*.8,r*.8),vx:rnd(-18,18),vy:-rnd(20,70),l,m:l,ch:Math.random()<.5?'0':'1',c:'#ff5a4a'})}
 function redFlash(x,y,r){hkg.push({x,y,r,l:.35,m:.35,rd:1})}
 function cdX(S,id,k,fr,lab,bd){S.off&&S.off[k]>0?cdSet(id,1,'OFF',''):cdSet(id,fr,lab,bd)}
@@ -135,7 +134,6 @@ function coStep(S,dt){
 function tkF1(dt){
  for(let i=hkb.length-1;i>=0;i--){const p=hkb[i];p.l-=dt;if(p.l<=0){hkb.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt}
  for(let i=hkg.length-1;i>=0;i--){hkg[i].l-=dt;if(hkg[i].l<=0)hkg.splice(i,1)}
- for(let i=hkn.length-1;i>=0;i--){const n=hkn[i];n.l-=dt;n.y-=40*dt;if(n.l<=0)hkn.splice(i,1)}
  spUpd(dt);
  for(const S of[F1,F2]){if(!S)continue;
   if(S.k===0)S.skk+=((S.skc>0?1:0)-S.skk)*Math.min(1,dt*14);
@@ -144,7 +142,7 @@ function tkF1(dt){
  for(const S of[F1,F2]){if(!S)continue;if(S.k===0)dlStep(S,dt);else if(S.k===1)coStep(S,dt)}
  spkUpd(dt);dlSpkUpd(dt);
  for(let i=coBolts.length-1;i>=0;i--){coBolts[i].l-=dt;if(coBolts[i].l<=0)coBolts.splice(i,1)}}
-tkF1.reset=()=>{hkb.length=hkg.length=hkn.length=VS.length=unums.length=sps.length=dlSpks.length=coBolts.length=0;for(const f of[F1,F2])if(f){f.dl4w=f.dl4h=f.co4t=f.co4lock=f.skc=0}};
+tkF1.reset=()=>{hkb.length=hkg.length=VS.length=unums.length=sps.length=dlSpks.length=coBolts.length=0;for(const f of[F1,F2])if(f){f.dl4w=f.dl4h=f.co4t=f.co4lock=f.skc=0}};
 function dlSpidersAway(){for(const v of VS){if(v.st!=='away'){v.st='away';v.t=0;v.vx=v.side*rnd(380,700);v.vy=-rnd(120,420)}}}
 function spawnSpiders(S,O){
  const side=O.x<AW/2?1:-1,hwN=W/(2*SC*CAM.z),hwT=W/(2*SC*CAM.tz),cN=camCx(CAM.x,CAM.z),cT=camCx(CAM.tx,CAM.tz);

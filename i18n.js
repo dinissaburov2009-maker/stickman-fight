@@ -235,6 +235,36 @@ addP(/^UNLOCKED: (.+)$/,'ОТКРЫТО: $1','DESBLOQUEADO: $1','已解锁：$1'
 addP(/^ABILITY (\d)$/,'СПОСОБНОСТЬ $1','HABILIDAD $1','技能 $1','CAPACITÉ $1');
 addP(/^UPGRADED: (.+)$/,'УЛУЧШЕНО: $1','MEJORADO: $1','已升级：$1','AMÉLIORÉ : $1');
 addP(/^\+(\d+) GEMS$/,'+$1 ГЕМОВ','+$1 GEMAS','+$1 宝石','+$1 GEMMES');
+addT('BREATH','ДЫХАНИЕ','ALIENTO','吐息','SOUFFLE');
+addT('LASER','ЛАЗЕР','LÁSER','激光','LASER');
+addT('DISABLE','ОТКЛ.','ANULAR','禁用','DÉSACT.');
+addT('WEAPON','ОРУЖИЕ','ARMA','武器','ARME');
+addT('SPIKES','ШИПЫ','PÚAS','尖刺','PICS');
+addT('ELECTRO','ЭЛЕКТРО','ELECTRO','电击','ÉLECTRO');
+addT('PIG','СВИНЬЯ','CERDO','小猪','COCHON');
+addT('DASH','РЫВОК','IMPULSO','冲刺','RUÉE');
+addT('SLAM','СЛЭМ','APLASTAR','重击','ÉCRASER');
+addT('SHIELD','ЩИТ','ESCUDO','护盾','BOUCLIER');
+addT('TELE','ТЕЛЕПОРТ','TELEP.','传送','TÉLÉP.');
+addT('SMASH','РАЗНОС','ARRASAR','粉碎','FRACASSER');
+addT('GROUND','ЗЕМЛЯ','SUELO','大地','SOL');
+addT('EYES','ГЛАЗА','OJOS','双眼','YEUX');
+addT('PYRO','ПИРО','PIRO','烈焰','PYRO');
+addT('FIGHTER 1:','БОЕЦ 1:','LUCHADOR 1:','战士 1:','COMBATTANT 1 :');
+addT('FIGHTER 2:','БОЕЦ 2:','LUCHADOR 2:','战士 2:','COMBATTANT 2 :');
+addT('SANDBOX MODE','РЕЖИМ ПЕСОЧНИЦЫ','MODO LIBRE','沙盒模式','MODE BAC À SABLE');
+addT('WAIT A MOMENT...','ПОДОЖДИТЕ...','ESPERA UN MOMENTO...','请稍候...','UN INSTANT...');
+addT('ACCESS GRANTED','ДОСТУП РАЗРЕШЁН','ACCESO CONCEDIDO','访问已授权','ACCÈS AUTORISÉ');
+addT('WRONG CODE','НЕВЕРНЫЙ КОД','CÓDIGO INCORRECTO','代码错误','CODE INCORRECT');
+addP(/^BALANCE ([\d,]+)$/,'БАЛАНС $1','SALDO $1','余额 $1','SOLDE $1');
+addP(/^LEVEL SET: (\d+)$/,'УРОВЕНЬ УСТАНОВЛЕН: $1','NIVEL ESTABLECIDO: $1','等级已设置：$1','NIVEAU DÉFINI : $1');
+/* надписи боя на canvas (переводятся вызовом trC() в engine-*.js) */
+addT('PARRY!','ПАРИРОВАНИЕ!','¡PARADA!','招架!','PARÉ !');
+addT('GUARD BREAK!','БЛОК ПРОБИТ!','¡GUARDIA ROTA!','破防!','GARDE BRISÉE !');
+addT('CRITICAL!','КРИТ!','¡CRÍTICO!','暴击!','CRITIQUE !');
+addT('BACK!','В СПИНУ!','¡POR LA ESPALDA!','背击!','DANS LE DOS !');
+addT('SLOWED','ЗАМЕДЛЕН','RALENTIZADO','减速','RALENTI');
+addT('YOU','ТЫ','TÚ','你','TOI');
 
 function trCore(s){const D=DICT[LANG];if(D[s]!=null)return D[s];for(const p of PAT){const m=s.match(p[0]);if(m){const g=m.slice(1).map(x=>/^[\d,]+$/.test(x)?x:(trCore(x)||x));return p[1][LANG].replace(/\$(\d)/g,(_,i)=>g[i-1])}}return null}
 function trText(raw){if(LANG==='en'||!/[A-Za-z]/.test(raw))return raw;const C=TC[LANG];if(C.has(raw))return C.get(raw);const m=raw.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];let out=raw;if(core){let r=trCore(core);if(r==null){const parts=core.split(/(\s*\u00b7\s*|\s{2,})/);if(parts.length>1){let ch=false;const o=parts.map((p,i)=>{if(i%2)return p;const x=trCore(p.trim());if(x!=null){ch=true;return x}return p});if(ch)r=o.join('')}}if(r!=null)out=m[1]+r+m[3]}if(C.size>600)C.clear();C.set(raw,out);return out}
