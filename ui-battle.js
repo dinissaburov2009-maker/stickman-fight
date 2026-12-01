@@ -53,6 +53,7 @@ addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(k==='p'||k==='escape')setPause(!paused);
  if(!P||P.ctl)return;
+ {const sd={h:'U',b:'D',n:'R',g:'L'}[k];if(sd&&run&&!paused&&!over)hitQ={dir:sd,exp:performance.now()+240}}   // H апперкот, B подсечка, N тяжёлый, G выпад
  if(k==='o')reqUlt();
  if(k==='k'){if(P.k===0)toggleBlade();else if(P.k===26)FH(26,'cast',P,E,1)}
  if(k==='e'){if(P.k===3)FH(3,'cast',P,E,1);else if(P.k===25)FH(25,'cast',P,E,2);else if(P.k===26)FH(26,'cast',P,E,2)}

@@ -94,11 +94,13 @@ $('#qtList').onclick=e=>{
 
 /* ===== Settings & Admin Panel ===== */
 const HT=['Low: reduced resolution, no glow, fewer particles, simplified background.','Medium: balanced resolution, light glow, most particles, full sky.','High: full resolution, strong glow, all particles, fire trails, building windows and detail.'];
-function syncSet(){document.querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('on',+b.dataset.q===Q));document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===FPS));document.querySelectorAll('[data-bg]').forEach(b=>b.classList.toggle('on',+b.dataset.bg===BGID));$('#qh').textContent=HT[Q]}
-function saveSet(){try{localStorage.setItem('rba',JSON.stringify({q:Q,f:FPS,bg:BGID,l:LANG}))}catch(_){}}
+function syncSet(){document.querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('on',+b.dataset.q===Q));document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===FPS));document.querySelectorAll('[data-bg]').forEach(b=>b.classList.toggle('on',+b.dataset.bg===BGID));document.querySelectorAll('[data-ai]').forEach(b=>b.classList.toggle('on',+b.dataset.ai===AIDIFF));document.querySelectorAll('[data-bl]').forEach(b=>b.classList.toggle('on',(+b.dataset.bl===1)===BLOOD));$('#qh').textContent=HT[Q]}
+function saveSet(){try{localStorage.setItem('rba',JSON.stringify({q:Q,f:FPS,bg:BGID,l:LANG,ai:AIDIFF,bl:BLOOD?1:0}))}catch(_){}}
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{Q=+b.dataset.q;setQualityClass(Q);BG=null;STAT=null;rs();saveSet();syncSet()});
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FPS=+b.dataset.f;saveSet();syncSet()});
 document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{BGID=+b.dataset.bg;BG=null;STAT=null;saveSet();syncSet()});
+document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>{AIDIFF=+b.dataset.ai;saveSet();syncSet()});
+document.querySelectorAll('[data-bl]').forEach(b=>b.onclick=()=>{BLOOD=+b.dataset.bl===1;if(!BLOOD)bloodReset();saveSet();syncSet()});
 $('#setBtn').onclick=()=>{$('#settings').style.display='flex'};
 $('#setBack').onclick=()=>{$('#settings').style.display='none'};
 

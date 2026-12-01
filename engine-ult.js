@@ -19,7 +19,7 @@ function startUlt(S,O){
  _qSave=Q;if(!FIGHTERS[S.k]?.keepQ&&Q>0){Q=Math.max(0,Q-1);setQualityClass(Q);BG=null;STAT=null;rs()}
  ucam(CAM.z,CAM.x,CAM.y);document.body.classList.add('ult');ugo('in');
  if(!SB&&!TR&&S===F1)qAdd?.('ults',1);
- FH(S.k,'ultStart',S,O)}
+ FH(S.k,'ultStart',S,O);ultIntroFx(S,O)}
 function endUlt(){const U=ULT;if(!U.on)return;FH(U.type,'ultEnd',U);U.on=false;document.body.classList.remove('ult');
  if(_qSave!=null){Q=_qSave;_qSave=null;setQualityClass(Q);BG=null;STAT=null;rs()}
  for(const f of[U.s,U.o]){if(!f)continue;f.stun=0;f.jit=0;f.slow=0;if(f.k===1)f.py=Math.min(f.py,1.6)}}
@@ -45,12 +45,12 @@ function camUpd(dt){
  const k=Math.min(1,dt*(ULT.on?ULT.ck:3.5));CAM.z+=(tz-CAM.z)*k;CAM.x+=(tx-CAM.x)*k;CAM.y+=(ty-CAM.y)*k;
  if(!ULT.on&&Math.abs(CAM.z-tz)<.01&&Math.abs(CAM.x-tx)<2&&Math.abs(CAM.y-ty)<2)CAM.on=false}
 function ultVig(){if(ULT.k<.01)return;ctx.setTransform(1,0,0,1,0,0);
- const g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(20,0,0,0)');g.addColorStop(1,`rgba(20,0,5,${.7*ULT.k})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ const g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(20,0,0,0)');g.addColorStop(1,`rgba(20,0,5,${.7*ULT.k})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ultOverlay()}
 function start(){
  if(SB)CMP=0;
  const rp=CL_POOL[(Math.random()*CL_POOL.length)|0];
  P=mk(AW*0.25,1);E=mk(AW*0.75,-1);F1=P;F2=E;P.k=SB?sbA:CH.id;E.k=SB?sbB:(CMP?CMPK[CMP]:(TR?2:(RT?(ratingOpp?.(PR?.mmr)??rp):rp)));P.ctl=SB&&sbC?1:0;E.ctl=1;
- parts=[];fbs=[];fx=[];txt=[];dmgs=[];over=false;TS=1;SL=0;Z=0;paused=false;STAT=null;$('#end').style.display='none';wv=[];wr();PT.x=null;
+ parts=[];fbs=[];fx=[];txt=[];dmgs=[];bloodReset();over=false;TS=1;SL=0;Z=0;paused=false;STAT=null;$('#end').style.display='none';wv=[];wr();PT.x=null;
  for(const S of[P,E]){S.mhp=S.hp=BASE_HP[S.k];S.cap=S.k===1?20:46;
   Object.assign(S,{fcnt:CD.fireN,fcd:0,bdt:0,bcd:0,lzE:CD.laserT,lzC:0,brE:CD.breathT,brC:0,dacc:0,dk:0,pyo:S.k===1?1:0,py:S.k===1?1:0,uc:0,up:null,jit:0,off:{},offN:{},dcd:0,wcd:0,wt:0,wk:0,dcast:0,hka:1,usw:0,ths:0,skcd:0,skc:0,skk:0,elN:CD.elN,elcd:0,elg:0,elt:0,swm:null,combo:0,grd:100,gbrk:0,btk:0,_shCd:0,_bkCd:0,dla:1,nof:0});
   S.has4=SB?[0,1,3,26].includes(S.k):(S===P?!!hasUpg?.(S.k):(!TR&&[0,1,3,26].includes(S.k)));

@@ -5,7 +5,8 @@ const wr=()=>{for(const f of WORLD_TICKERS)f.reset?.();for(const f of WORLD_DRAW
 const rnd=(a,b)=>a+Math.random()*(b-a),clp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t*t*(3-2*t);
 let Q=1,FPS=60,BGID=0,TS=1,SL=0,SLs=.2,Z=0,CX=AW/2,CY=AH/2,fbs=[],fx=[],txt=[],dmgs=[],paused=false,STAT=null,GS=null,BGR=null,HKG=null,RGL=null,HS=0,hitQ=null,F1,F2,SB=false,RT=false,TR=false,CMP=0,sbA=0,sbB=2,sbC=0,CH=CHS[0],BAND=1,wv=[],IMP=0,BLK=0,SHS=null,GLC={},BKM=null,BKMX=null,BKC=null,BKX=null,BKS=null,BKSX=null;
 function setQualityClass(q){const c=document.body.classList;c.remove('q0','q1','q2');c.add('q'+q)}
-try{const o=JSON.parse(localStorage.getItem('rba')||'{}');if(o.q>=0&&o.q<3)Q=o.q|0;if(o.f===30||o.f===60)FPS=o.f;if(o.bg>=0&&o.bg<3)BGID=o.bg|0}catch(_){}
+let AIDIFF=1,BLOOD=true;   // сложность ИИ (0..3) и кровь
+try{const o=JSON.parse(localStorage.getItem('rba')||'{}');if(o.q>=0&&o.q<3)Q=o.q|0;if(o.f===30||o.f===60)FPS=o.f;if(o.bg>=0&&o.bg<3)BGID=o.bg|0;if(o.ai>=0&&o.ai<4)AIDIFF=o.ai|0;if(o.bl===0)BLOOD=false}catch(_){}
 setQualityClass(Q);
 const _qc=new Map(),$=s=>{if(s.charCodeAt(0)!==35||s.indexOf(' ')>0)return document.querySelector(s);let e=_qc.get(s);if(!e||!e.isConnected){e=document.querySelector(s);if(e)_qc.set(s,e)}return e},cv=$('#c');let ctx=cv.getContext('2d',{alpha:false});
 let W,H,SC,OX,OY;
@@ -39,7 +40,7 @@ function kfn(ks,t,b){const L=[[0,b[0],b[1],0,0]].concat(ks,[[1,b[0],b[1],0,0]]),
  for(let j=1;j<5;j++){const sec=(c[j]-a[j])/h,m0=pa?(c[j]-pa[j])/((c[0]-pa[0])||1):sec,m1=pc?(pc[j]-a[j])/((pc[0]-a[0])||1):0;
   r.push((2*u3-3*u2+1)*a[j]+(u3-2*u2+u)*h*m0+(-2*u3+3*u2)*c[j]+(u3-u2)*h*m1)}
  return r}
-function strike(a,b,reach,dmg,kt,vis){const dx=(b.x-a.x)*a.face;if(dx>-15&&dx<reach&&Math.abs(b.y-a.y)<100){hurt(b,dmg,a.face,kt,null,vis);return 1}return 0}
+function strike(a,b,reach,dmg,kt,vis){const dx=(b.x-a.x)*a.face,vt=(b.lt>0&&b.y<FL-5)?200:100;if(dx>-15&&dx<reach&&Math.abs(b.y-a.y)<vt){hurt(b,dmg,a.face,kt,null,vis);return 1}return 0}
 function shadow(S){if(S.dla!=null&&S.dla<.05)return;
  const h=Math.min(1,Math.max(0,(FL-S.y)/260)),k=1-h,dx=S.x-AW/2,al=S.dla==null?1:S.dla;
  if(!SHS){SHS=document.createElement('canvas');SHS.width=128;SHS.height=32;const g=SHS.getContext('2d');g.translate(64,16);g.scale(1,.25);const r=g.createRadialGradient(0,0,0,0,0,64);r.addColorStop(0,'rgba(0,0,0,.9)');r.addColorStop(.55,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(-64,-64,128,128)}
@@ -94,7 +95,14 @@ function pose(S){
  if(S.hr>0&&!(S.lt>0)&&!(S.stun>0)&&!ULT.on){const k=ease(Math.min(1,S.hr/.28))*(S.hrm||1);
   if(S.atk>0){r[8]-=.15*k}
   else{r[8]-=.38*k;r[0]+=(2.1-r[0])*.55*k;r[1]+=(2.4-r[1])*.55*k;r[2]+=(-.9-r[2])*.5*k;r[3]+=(-1.2-r[3])*.5*k;r[4]+=.25*k;r[6]+=.3*k;S.lunge=-8*k}}
+ r=swingPose(S,r);
  for(const h of[FIGHTERS['*'],FIGHTERS[S.k]])r=h?.pose?.(S,r)||r;
+ return r}
+/* замах → удар → возврат: наклон корпуса и выпад для всех бойцов */
+function swingPose(S,r){
+ if(S.atk>0&&S.dur&&!(S.lt>0)&&!(S.stun>0)){
+  const t=1-S.atk/S.dur,ant=ease(clp(t/.28,0,1))*(1-ease(clp((t-.28)/.14,0,1))),hit=ease(clp((t-.3)/.16,0,1))*(1-ease(clp((t-.55)/.3,0,1)));
+  r[8]+=-.14*ant+.24*hit;S.lunge=(S.lunge||0)+hit*9-ant*4}
  return r}
 const JR=[2.45,2.65,2.0,2.3,.22,-.5,.22,.12,-.08],JA=[1.25,1.65,.85,1.35,1.05,.15,1.25,.85,.08],JF=[.7,.95,.35,.85,.5,-.5,.28,.18,.06];
 function jumpPose(S){const u=Math.max(-1,Math.min(1,-S.vy/640)),a=u>=0?JR:JF,w=ease(Math.abs(u)),r=[];for(let i=0;i<9;i++)r[i]=JA[i]+(a[i]-JA[i])*w;return r}

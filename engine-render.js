@@ -79,7 +79,7 @@ function draw(){
  let z=AC.z+.3*Z,qx=AC.x+(CX-AC.x)*Z,qy=AC.y+(CY-AC.y)*Z;if(CAM.on){z=CAM.z;qx=CAM.x;qy=CAM.y}z*=1+IMP*.035;const cx=Math.max((AW/2)/z,Math.min(AW-(AW/2)/z,qx)),cy=Math.max((AH/2)/z,Math.min(AH-(AH/2)/z,qy)),k=SC*z,sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake;
  ctx.setTransform(k,0,0,k,OX+(AW/2)*SC-cx*k+sx*SC,OY+(AH/2)*SC-cy*k+sy*SC);
  ctx.save();ctx.beginPath();ctx.rect(-12,-12,AW+24,AH+24);ctx.clip();
- ctx.drawImage(STAT,-12,-12,AW+24,AH+24);arenaFx();shadow(E);shadow(P);
+ ctx.drawImage(STAT,-12,-12,AW+24,AH+24);arenaFx();drawBloodDecals();shadow(E);shadow(P);
  drawF(E);drawF(P);for(const S of[E,P])fFx(S);
  for(const f of fbs)ball(f.x,f.y,f.r,f.d,1,0,f.k===1?1:0);
  for(const w of wv){ctx.save();ctx.translate(w.x,w.y);ctx.scale(w.d,1);
@@ -124,7 +124,7 @@ function draw(){
   if(Q>0){ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(.7,pw*.75*q);ctx.stroke()}}
  ctx.restore();
  ctx.globalAlpha=1;
- ultDraw();
+ ultDraw();drawFxTop();
  ctx.save();if(Q>0)ctx.globalCompositeOperation='lighter';
  for(const e of fx){const q=e.l/e.m,r=e.r*(1.15+2.35*(1-q));ctx.globalAlpha=q*.9;ctx.strokeStyle=e.c||'#ffaa3c';ctx.lineWidth=Math.max(1,6*q);ctx.beginPath();ctx.arc(e.x,e.y,r,0,6.283);ctx.stroke();
   if(Q>0){ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(.6,2*q);ctx.stroke()}}

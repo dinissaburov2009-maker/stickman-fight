@@ -60,6 +60,7 @@ function runF(S,O,dt){
 function dummyTick(S,dt){S.atk=0;S.fc=0;S.mv*=Math.pow(.001,dt);S.slow=Math.max(0,S.slow-dt);S.vy+=1300*dt;if(S.lt<=0&&S.stun<=0&&P)S.face=P.x>=S.x?1:-1}
 function upd(dt){
  for(const f of WORLD_TICKERS)f(dt*TS);
+ comboTick(dt*TS);bloodTick(dt*TS);
  if(HS>0){HS-=dt;dt*=.03}
  const d2=dt*TS;
  for(const S of[F1,F2]){if(!S)continue;
@@ -179,7 +180,8 @@ function hurt(b,dmg,dir,kt,col,vis){
    const gc=Math.min(45,Math.max(18,dmg*.55));b.grd=Math.max(0,(b.grd==null?100:b.grd)-gc);
    if(b.grd<=0){b.blk=0;b.gbrk=2.5;b.stun=Math.max(b.stun,.85);b.atk=0;dmg*=.6;v*=.6;txt.push({x:b.x,y:b.y-135,l:1.1,m:1.1,s:'GUARD BREAK!'});spark(b.x,b.y-55,20,'#ff4a3a');shake=Math.max(shake,12)}
    else{dmg*=.2;v*=.2;blocked=true}}}
- if(!blocked&&kt!=='soft'&&kt!=='ult')b.combo=0;
+ let cp=null;
+ if(!blocked&&kt!=='soft'&&kt!=='ult'){b.combo=0;cp=comboPre(b,kt);dmg*=cp.s;v*=cp.s}
  if(CRIT&&b===E&&!over&&v>=7&&Math.random()<.2){crit=true;dmg*=2;v*=2;if(!kt||kt==='push'||kt==='stag')kt='spin'}
  const prevHp=b.hp;b.hp=Math.max(0,b.hp-dmg);const dealt=Math.max(0,prevHp-b.hp);
  if(dealt>0&&dmgs.length<60){const dn=Math.max(1,Math.round(dealt));dmgs.push({x:b.x+rnd(-18,18),y:b.y-88+rnd(-10,8),vx:rnd(-36,36),vy:-105-rnd(0,30),l:.75,m:.75,s:''+dn,c:crit?'#ffd23a':blocked?'#a0b8e0':dn>=60?'#ff4a3a':'#fff',big:crit||dn>=60})}
@@ -188,9 +190,10 @@ function hurt(b,dmg,dir,kt,col,vis){
  if(blocked){txt.push({x:b.x,y:b.y-120,l:.7,m:.7,s:'BLOCK'});spark(b.x,b.y-50,8,'#a0b8e0')}
  if(kill&&(!kt||soft||kt==='push'||kt==='stag'))kt='spin';
  if(!blocked)knock(b,dir,v,kt);else b.kv=dir*40;
+ if(!blocked&&dealt>0){bloodHit(b,dir,dealt,kt,kill);if(kt==='ult')ultHitFx(b,dealt);comboHit(b,a0,dir,kt,kill,cp)}
  if(!soft&&!blocked)fx.push({x:b.x,y:b.y-60,r:12,l:.25,m:.25});
  if(crit){slowmo(.95,.2,b);spark(b.x,b.y-60,30,'#ffd23a');txt.push({x:b.x,y:b.y-135,l:1.2,m:1.2,s:'CRITICAL!'})}else if(kill)slowmo(1.2,.25,b);
- if(kill){over=true;try{rewardMatch?.(b===F2)}catch(_){}$('#endT').textContent=SB?CHS[(b===F1?F2:F1).k].short+' WINS':(b===F2?'VICTORY':'DEFEATED');setTimeout(()=>{if(over)$('#end').style.display='flex'},1300)}fin()}
+ if(kill){killFx(b,dir);over=true;try{rewardMatch?.(b===F2)}catch(_){}$('#endT').textContent=SB?CHS[(b===F1?F2:F1).k].short+' WINS':(b===F2?'VICTORY':'DEFEATED');setTimeout(()=>{if(over)$('#end').style.display='flex'},1300)}fin()}
 function phys(S,dt){
  if(FH(S.k,'phys',S,dt))return;
  const L=S.lt>0,pv=S.vy;S.x+=S.kv*dt;S.kv*=Math.pow(L?S.kd:.02,dt);if(L&&S.y>=FL-1&&Math.abs(S.kv)>260&&Math.random()<.5)spark(S.x,FL-3,2,'#b9bcc6');S.y+=S.vy*dt;if(L)S.rot+=S.rv*dt;
